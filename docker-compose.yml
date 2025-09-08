@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: blogo_postgres
+    environment:
+      POSTGRES_DB: blogo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: blogo_backend
+    ports:
+      - "5678:5678"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_HOST=postgres
+    volumes:
+      - ./backend/config.toml:/root/config.toml
+
+volumes:
+  postgres_data:
