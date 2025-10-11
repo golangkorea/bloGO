@@ -13,5 +13,5 @@ func main() {
 	application := app.NewApp(ctx)
 	application.Run()
 
-	logger.Info("hello golang korea")
+	logger.Info("Bye golang korea")
 }
