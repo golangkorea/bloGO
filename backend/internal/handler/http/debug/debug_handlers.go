@@ -27,10 +27,7 @@ func NewDebugHandler(triggerShutdown func()) *DebugHandler {
     return &DebugHandler{triggerShutdown: triggerShutdown}
 }
 
-func (h *DebugHandler) SetupRoutes(e *echo.Echo) {
-    e.GET("/debug/slow", h.Slow)
-    e.POST("/debug/shutdown", h.Shutdown)
-}
+
 
 func (h *DebugHandler) Slow(c echo.Context) error {
     d := c.QueryParam("d")
